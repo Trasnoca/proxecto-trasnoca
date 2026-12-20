@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Proxecto Trasnoca</title>
-  
+
   <!-- Tipografía Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  
+
   <style>
     :root {
       --trasnoca-maroon: #6d1420;
@@ -219,6 +219,25 @@
       line-height: 1.45;
     }
 
+    .survey-consent-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: #54372d;
+    }
+
+    .inline-license-link {
+      color: var(--trasnoca-maroon);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .inline-license-link:hover {
+      color: #500e17;
+    }
+
     .survey-form-group {
       margin-bottom: 10px;
     }
@@ -390,6 +409,105 @@
     .contact-form button:hover,
     .btn-action-primary:hover { background: #500e17; }
 
+    .contact-form button:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .contact-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 6px;
+      line-height: 1.4;
+    }
+
+    .contact-status.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .contact-status.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .license-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--trasnoca-maroon);
+      color: #ffffff;
+      border: 1.5px solid var(--trasnoca-gold);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin: 10px 0 6px 0;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .license-badge:hover {
+      background: #500e17;
+      transform: translateY(-1px);
+    }
+
+    .citation-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--trasnoca-maroon);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .citation-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #d4cbb3;
+      border-left: 3px solid var(--trasnoca-gold);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--trasnoca-dark);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .btn-copy-citation {
+      width: 100%;
+      background: white;
+      color: var(--trasnoca-maroon);
+      border: 1.5px solid var(--trasnoca-maroon);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy-citation:hover {
+      background: var(--trasnoca-maroon);
+      color: white;
+    }
+
+    .btn-copy-citation.copied {
+      background: #166534;
+      border-color: #166534;
+      color: white;
+    }
+
+    .license-note {
+      font-size: 0.75rem !important;
+      color: #6b5349 !important;
+      margin-top: 8px !important;
+      line-height: 1.4 !important;
+    }
+
     .overlay {
       position: fixed;
       top: 0;
@@ -507,6 +625,11 @@
       color: white !important;
     }
 
+    .leaflet-control-attribution .map-license-link {
+      color: var(--trasnoca-maroon) !important;
+      font-weight: 700;
+    }
+
     .legend {
       position: absolute;
       top: 65px;
@@ -565,7 +688,7 @@
 
     .assistant-container {
       position: fixed;
-      bottom: 25px;
+      bottom: 32px;
       right: 25px;
       z-index: 2200;
       display: flex;
@@ -670,15 +793,15 @@
       .leaflet-top.leaflet-left { top: 270px !important; left: 10px !important; }
 
       .sidebar { width: 100vw; right: -100vw; border-left: none; padding: 20px 16px; }
-      
-      .legend { 
-        top: 60px; 
-        right: 10px; 
+
+      .legend {
+        top: 60px;
+        right: 10px;
         bottom: auto;
         left: auto;
-        max-width: calc(100% - 20px); 
-        padding: 6px 10px; 
-        font-size: 0.75rem; 
+        max-width: calc(100% - 20px);
+        padding: 6px 10px;
+        font-size: 0.75rem;
       }
 
       .assistant-container {
@@ -700,7 +823,7 @@
   <div class="overlay" id="overlay"></div>
 
   <aside class="sidebar" id="sidebar">
-    
+
     <div id="sidebarMainView">
       <div class="sidebar-header">
         <h2>Proxecto Trasnoca</h2>
@@ -717,9 +840,9 @@
       <div class="sidebar-section">
         <h3>Redes sociais</h3>
         <div class="social-links">
-          <a href="https://instagram.com/trasnoca" target="_blank" class="social-link">
+          <a href="https://instagram.com/trasnoca" target="_blank" rel="noopener noreferrer" class="social-link">
             <span class="social-name">Instagram</span>
-            <span class="social-handle">trasnoca</span>
+            <span class="social-handle">@trasnoca</span>
           </a>
         </div>
       </div>
@@ -733,12 +856,31 @@
 
       <div class="sidebar-section">
         <h3>Deixa a túa mensaxe</h3>
-        <form class="contact-form" action="https://formspree.io/f/xbjnopqr" method="POST" onsubmit="alert('Grazas pola túa mensaxe! Enviada con éxito.');">
+        <form id="contactForm" class="contact-form" action="https://formspree.io/f/xbjnopqr" method="POST">
           <input type="text" name="nome" placeholder="O teu nome" required>
           <input type="email" name="email" placeholder="O teu correo electrónico" required>
           <textarea id="contactMessage" name="mensaxe" placeholder="Escribe aquí a túa mensaxe ou suxestión..." required></textarea>
-          <button type="submit">Enviar achega</button>
+          <button type="submit" id="contactSubmitBtn">Enviar achega</button>
+          <div id="contactStatus" class="contact-status" style="display: none;"></div>
         </form>
+      </div>
+
+      <div class="sidebar-section" id="licenseSection">
+        <h3>Licenza e como citar</h3>
+        <p>
+          Os datos lingüísticos e o mapa deste atlas están dispoñibles baixo unha licenza Creative Commons que permite compartilos e adaptalos para fins <strong>non comerciais</strong>, sempre citando a autoría e mantendo a mesma licenza nas obras derivadas.
+        </p>
+        <a id="licenseBadge" class="license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+          Licenza CC BY-NC-SA 4.0 ↗
+        </a>
+
+        <span class="citation-label">Cita suxerida:</span>
+        <div id="citationText" class="citation-box"></div>
+        <button type="button" id="copyCitationBtn" class="btn-copy-citation" onclick="copyCitation()">Copiar cita</button>
+
+        <p class="license-note">
+          Esta licenza cobre os datos e o mapa; o código fonte da web xestiónase por separado no repositorio de GitHub.
+        </p>
       </div>
     </div>
 
@@ -753,6 +895,9 @@
 
       <div class="survey-intro-box">
         Queres facer a túa aportación ao mapa? As respostas son <strong>100% anónimas</strong>. Só che pedimos uns datos para a posterior análise dos resultados!
+        <span class="survey-consent-note">
+          Ao enviar as túas respostas, aceptas que o dato lingüístico se incorpore de forma anónima ao atlas baixo a licenza <a id="surveyLicenseLink" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="inline-license-link">CC BY-NC-SA 4.0</a>.
+        </span>
       </div>
 
       <div id="surveyStep1">
@@ -783,7 +928,7 @@
           <label for="surveyConcello">Concello <span class="req-star">*</span>:</label>
           <select id="surveyConcello" required onchange="actualizarLocalidadesPorConcello()">
             <option value="">-- Selecciona Concello --</option>
-            <option value="A Baña">A Baña</option><option value="A Capela">A Capela</option><option value="A Cañiza">A Cañiza</option><option value="A Coruña">A Coruña</option><option value="A Estrada">A Estrada</option><option value="A Fonsagrada">A Fonsagrada</option><option value="A Guarda">A Guarda</option><option value="A Gudiña">A Gudiña</option><option value="A Illa de Arousa">A Illa de Arousa</option><option value="A Laracha">A Laracha</option><option value="A Mezquita">A Mezquita</option><option value="A Pobra do Brollón">A Pobra do Brollón</option><option value="A Pobra do Caramiñal">A Pobra do Caramiñal</option><option value="A Pobra de Trives">A Pobra de Trives</option><option value="A Pontenova">A Pontenova</option><option value="A Rúa">A Rúa</option><option value="A Teixeira">A Teixeira</option><option value="A Veiga">A Veiga</option><option value="Abadín">Abadín</option><option value="Abegondo">Abegondo</option><option value="Agolada">Agolada</option><option value="Alfoz">Alfoz</option><option value="Allariz">Allariz</option><option value="Ames">Ames</option><option value="Amoeiro">Amoeiro</option><option value="Antas de Ulla">Antas de Ulla</option><option value="Aranga">Aranga</option><option value="Arbo">Arbo</option><option value="Ares">Ares</option><option value="Arnoia">Arnoia</option><option value="Arteixo">Arteixo</option><option value="Arzúa">Arzúa</option><option value="Avión">Avión</option><option value="Baiona">Baiona</option><option value="Baleira">Baleira</option><option value="Baltar">Baltar</option><option value="Bande">Bande</option><option value="Baños de Molgas">Baños de Molgas</option><option value="Barbadás">Barbadás</option><option value="Baralla">Baralla</option><option value="Barreiros">Barreiros</option><option value="Barro">Barro</option><option value="Beade">Beade</option><option value="Beariz">Beariz</option><option value="Becerreá">Becerreá</option><option value="Begonte">Begonte</option><option value="Bergondo">Bergondo</option><option value="Betanzos">Betanzos</option><option value="Boiro">Boiro</option><option value="Bóveda">Bóveda</option><option value="Brión">Brión</option><option value="Bueu">Bueu</option><option value="Burela">Burela</option><option value="Cabana de Bergantiños">Cabana de Bergantiños</option><option value="Cabanas">Cabanas</option><option value="Caldas de Reis">Caldas de Reis</option><option value="Calvos de Randín">Calvos de Randín</option><option value="Camariñas">Camariñas</option><option value="Cambados">Cambados</option><option value="Cambre">Cambre</option><option value="Campo Lameiro">Campo Lameiro</option><option value="Cangas">Cangas</option><option value="Carballeda de Avia">Carballeda de Avia</option><option value="Carballeda de Valdeorras">Carballeda de Valdeorras</option><option value="Carballedo">Carballedo</option><option value="Carballo">Carballo</option><option value="Cariño">Cariño</option><option value="Carnota">Carnota</option><option value="Carral">Carral</option><option value="Cartelle">Cartelle</option><option value="Castrelo de Miño">Castrelo de Miño</option><option value="Castrelo do Val">Castrelo do Val</option><option value="Castro Caldelas">Castro Caldelas</option><option value="Castro de Rei">Castro de Rei</option><option value="Castroverde">Castroverde</option><option value="Catoira">Catoira</option><option value="Cedeira">Cedeira</option><option value="Cee">Cee</option><option value="Celanova">Celanova</option><option value="Cenlle">Cenlle</option><option value="Cerceda">Cerceda</option><option value="Cerdedo-Cotobade">Cerdedo-Cotobade</option><option value="Cerdido">Cerdido</option><option value="Cervantes">Cervantes</option><option value="Cervo">Cervo</option><option value="Chandrexa de Queixa">Chandrexa de Queixa</option><option value="Chantada">Chantada</option><option value="Coirós">Coirós</option><option value="Coles">Coles</option><option value="Corcubión">Corcubión</option><option value="Coristanco">Coristanco</option><option value="Cortegada">Cortegada</option><option value="Cospeito">Cospeito</option><option value="Covelo">Covelo</option><option value="Crecente">Crecente</option><option value="Cualedro">Cualedro</option><option value="Culleredo">Culleredo</option><option value="Curtis">Curtis</option><option value="Dodro">Dodro</option><option value="Dozón">Dozón</option><option value="Dumbría">Dumbría</option><option value="Entrimo">Entrimo</option><option value="Esgos">Esgos</option><option value="Fene">Fene</option><option value="Ferrol">Ferrol</option><option value="Fisterra">Fisterra</option><option value="Folgoso do Courel">Folgoso do Courel</option><option value="Forcarei">Forcarei</option><option value="Fornelos de Montes">Fornelos de Montes</option><option value="Foz">Foz</option><option value="Frades">Frades</option><option value="Friol">Friol</option><option value="Gomesende">Gomesende</option><option value="Gondomar">Gondomar</option><option value="Guitiriz">Guitiriz</option><option value="Guntín">Guntín</option><option value="Irixoa">Irixoa</option><option value="Lalín">Lalín</option><option value="Lama">Lama</option><option value="Láncara">Láncara</option><option value="Larouco">Larouco</option><option value="Laxe">Laxe</option><option value="Laza">Laza</option><option value="Leiro">Leiro</option><option value="Lobeira">Lobeira</option><option value="Lobios">Lobios</option><option value="Lourenzá">Lourenzá</option><option value="Lousame">Lousame</option><option value="Lugo">Lugo</option><option value="Maceda">Maceda</option><option value="Malpica de Bergantiños">Malpica de Bergantiños</option><option value="Manzaneda">Manzaneda</option><option value="Mañón">Mañón</option><option value="Marín">Marín</option><option value="Maside">Maside</option><option value="Mazaricos">Mazaricos</option><option value="Meaño">Meaño</option><option value="Meira">Meira</option><option value="Meis">Meis</option><option value="Melide">Melide</option><option value="Melón">Melón</option><option value="Mesía">Mesía</option><option value="Miño">Miño</option><option value="Moaña">Moaña</option><option value="Moeche">Moeche</option><option value="Mondariz">Mondariz</option><option value="Mondariz-Balneario">Mondariz-Balneario</option><option value="Mondoñedo">Mondoñedo</option><option value="Monfero">Monfero</option><option value="Monforte de Lemos">Monforte de Lemos</option><option value="Montederramo">Montederramo</option><option value="Monterrei">Monterrei</option><option value="Monterroso">Monterroso</option><option value="Moraña">Moraña</option><option value="Mos">Mos</option><option value="Mugardos">Mugardos</option><option value="Muras">Muras</option><option value="Muros">Muros</option><option value="Muxía">Muxía</option><option value="Narón">Narón</option><option value="Navia de Suarna">Navia de Suarna</option><option value="Neda">Neda</option><option value="Negreira">Negreira</option><option value="Negueira de Muñiz">Negueira de Muñiz</option><option value="Nigrán">Nigrán</option><option value="Nogueira de Ramuín">Nogueira de Ramuín</option><option value="Noia">Noia</option><option value="As Neves">As Neves</option><option value="As Nogais">As Nogais</option><option value="O Barco de Valdeorras">O Barco de Valdeorras</option><option value="O Bolo">O Bolo</option><option value="O Carballiño">O Carballiño</option><option value="O Corgo">O Corgo</option><option value="O Irixo">O Irixo</option><option value="O Incio">O Incio</option><option value="O Páramo">O Páramo</option><option value="O Pereiro de Aguiar">O Pereiro de Aguiar</option><option value="O Pino">O Pino</option><option value="O Porriño">O Porriño</option><option value="O Rosal">O Rosal</option><option value="O Saviñao">O Saviñao</option><option value="O Valadouro">O Valadouro</option><option value="O Vicedo">O Vicedo</option><option value="Oia">Oia</option><option value="Oímbra">Oímbra</option><option value="Oleiros">Oleiros</option><option value="Ordes">Ordes</option><option value="Oroso">Oroso</option><option value="Ortigueira">Ortigueira</option><option value="Ourense">Ourense</option><option value="Ourol">Ourol</option><option value="Outeiro de Rei">Outeiro de Rei</option><option value="Outes">Outes</option><option value="Oza-Cesuras">Oza-Cesuras</option><option value="Paderne">Paderne</option><option value="Paderne de Allariz">Paderne de Allariz</option><option value="Padrenda">Padrenda</option><option value="Padrón">Padrón</option><option value="Palas de Rei">Palas de Rei</option><option value="Pantón">Pantón</option><option value="Parada de Sil">Parada de Sil</option><option value="Paradela">Paradela</option><option value="A Pastoriza">A Pastoriza</option><option value="Pazos de Borbén">Pazos de Borbén</option><option value="Pedrafita do Cebreiro">Pedrafita do Cebreiro</option><option value="Petín">Petín</option><option value="Piñor">Piñor</option><option value="Poio">Poio</option><option value="Pol">Pol</option><option value="Ponte Caldelas">Ponte Caldelas</option><option value="Ponteareas">Ponteareas</option><option value="Ponteceso">Ponteceso</option><option value="Pontecesures">Pontecesures</option><option value="Pontedeume">Pontedeume</option><option value="Pontedeva">Pontedeva</option><option value="Pontevedra">Pontevedra</option><option value="As Pontes de García Rodríguez">As Pontes de García Rodríguez</option><option value="Porqueira">Porqueira</option><option value="Portas">Portas</option><option value="Porto do Son">Porto do Son</option><option value="Portomarín">Portomarín</option><option value="Punxín">Punxín</option><option value="Quintela de Leirado">Quintela de Leirado</option><option value="Quiroga">Quiroga</option><option value="Rairiz de Veiga">Rairiz de Veiga</option><option value="Ramirás">Ramirás</option><option value="Redondela">Redondela</option><option value="Rianxo">Rianxo</option><option value="Ribadavia">Ribadavia</option><option value="Ribadeo">Ribadeo</option><option value="Ribadumia">Ribadumia</option><option value="Ribas de Sil">Ribas de Sil</option><option value="Ribeira">Ribeira</option><option value="Ribeira de Piquín">Ribeira de Piquín</option><option value="Riós">Riós</option><option value="Riotorto">Riotorto</option><option value="Rodeiro">Rodeiro</option><option value="Rois">Rois</option><option value="Rubiá">Rubiá</option><option value="Sada">Sada</option><option value="Salceda de Caselas">Salceda de Caselas</option><option value="Salvaterra de Miño">Salvaterra de Miño</option><option value="Samos">Samos</option><option value="San Amaro">San Amaro</option><option value="San Cristovo de Cea">San Cristovo de Cea</option><option value="San Sadurniño">San Sadurniño</option><option value="San Xoán de Río">San Xoán de Río</option><option value="Sandiás">Sandiás</option><option value="Santa Comba">Santa Comba</option><option value="Santiago de Compostela">Santiago de Compostela</option><option value="Santiso">Santiso</option><option value="Sanxenxo">Sanxenxo</option><option value="Sarreaus">Sarreaus</option><option value="Sarria">Sarria</option><option value="Silleda">Silleda</option><option value="Sober">Sober</option><option value="Sobrado">Sobrado</option><option value="As Somozas">As Somozas</option><option value="Soutomaior">Soutomaior</option><option value="Taboada">Taboada</option><option value="Taboadela">Taboadela</option><option value="Teo">Teo</option><option value="Toén">Toén</option><option value="Tomiño">Tomiño</option><option value="Toques">Toques</option><option value="Tordoia">Tordoia</option><option value="Touro">Touro</option><option value="Trabada">Trabada</option><option value="Trasmiras">Trasmiras</option><option value="Trazo">Trazo</option><option value="Triacastela">Triacastela</option><option value="Tui">Tui</option><option value="Val do Dubra">Val do Dubra</option><option value="Valdoviño">Valdoviño</option><option value="Valga">Valga</option><option value="Vedra">Vedra</option><option value="Verea">Verea</option><option value="Verín">Verín</option><option value="Viana do Bolo">Viana do Bolo</option><option value="Vigo">Vigo</option><option value="Vila de Cruces">Vila de Cruces</option><option value="Vilaboa">Vilaboa</option><option value="Vilagarcía de Arousa">Vilagarcía de Arousa</option><option value="Vilalba">Vilalba</option><option value="Vilamarín">Vilamarín</option><option value="Vilamartín de Valdeorras">Vilamartín de Valdeorras</option><option value="Vilanova de Arousa">Vilanova de Arousa</option><option value="Vilar de Barrio">Vilar de Barrio</option><option value="Vilar de Santos">Vilar de Santos</option><option value="Vilardevós">Vilardevós</option><option value="Vilariño de Conso">Vilariño de Conso</option><option value="Vilarmaior">Vilarmaior</option><option value="Vilasantar">Vilasantar</option><option value="Vimianzo">Vimianzo</option><option value="Viveiro">Viveiro</option><option value="Xermade">Xermade</option><option value="Xinzo de Limia">Xinzo de Limia</option><option value="Xove">Xove</option><option value="Xunqueira de Ambía">Xunqueira de Ambía</option><option value="Xunqueira de Espadanedo">Xunqueira de Espadanedo</option><option value="Zas">Zas</option>
+            <option value="A Baña">A Baña</option><option value="A Cañiza">A Cañiza</option><option value="A Capela">A Capela</option><option value="A Coruña">A Coruña</option><option value="A Estrada">A Estrada</option><option value="A Fonsagrada">A Fonsagrada</option><option value="A Guarda">A Guarda</option><option value="A Gudiña">A Gudiña</option><option value="A Illa de Arousa">A Illa de Arousa</option><option value="A Laracha">A Laracha</option><option value="A Mezquita">A Mezquita</option><option value="A Pastoriza">A Pastoriza</option><option value="A Pobra de Trives">A Pobra de Trives</option><option value="A Pobra do Brollón">A Pobra do Brollón</option><option value="A Pobra do Caramiñal">A Pobra do Caramiñal</option><option value="A Pontenova">A Pontenova</option><option value="A Rúa">A Rúa</option><option value="A Teixeira">A Teixeira</option><option value="A Veiga">A Veiga</option><option value="Abadín">Abadín</option><option value="Abegondo">Abegondo</option><option value="Agolada">Agolada</option><option value="Alfoz">Alfoz</option><option value="Allariz">Allariz</option><option value="Ames">Ames</option><option value="Amoeiro">Amoeiro</option><option value="Antas de Ulla">Antas de Ulla</option><option value="Aranga">Aranga</option><option value="Arbo">Arbo</option><option value="Ares">Ares</option><option value="Arnoia">Arnoia</option><option value="Arteixo">Arteixo</option><option value="Arzúa">Arzúa</option><option value="As Neves">As Neves</option><option value="As Nogais">As Nogais</option><option value="As Pontes de García Rodríguez">As Pontes de García Rodríguez</option><option value="As Somozas">As Somozas</option><option value="Avión">Avión</option><option value="Baiona">Baiona</option><option value="Baleira">Baleira</option><option value="Baltar">Baltar</option><option value="Bande">Bande</option><option value="Baños de Molgas">Baños de Molgas</option><option value="Baralla">Baralla</option><option value="Barbadás">Barbadás</option><option value="Barreiros">Barreiros</option><option value="Barro">Barro</option><option value="Beade">Beade</option><option value="Beariz">Beariz</option><option value="Becerreá">Becerreá</option><option value="Begonte">Begonte</option><option value="Bergondo">Bergondo</option><option value="Betanzos">Betanzos</option><option value="Boiro">Boiro</option><option value="Bóveda">Bóveda</option><option value="Brión">Brión</option><option value="Bueu">Bueu</option><option value="Burela">Burela</option><option value="Cabana de Bergantiños">Cabana de Bergantiños</option><option value="Cabanas">Cabanas</option><option value="Caldas de Reis">Caldas de Reis</option><option value="Calvos de Randín">Calvos de Randín</option><option value="Camariñas">Camariñas</option><option value="Cambados">Cambados</option><option value="Cambre">Cambre</option><option value="Campo Lameiro">Campo Lameiro</option><option value="Cangas">Cangas</option><option value="Carballeda de Avia">Carballeda de Avia</option><option value="Carballeda de Valdeorras">Carballeda de Valdeorras</option><option value="Carballedo">Carballedo</option><option value="Carballo">Carballo</option><option value="Cariño">Cariño</option><option value="Carnota">Carnota</option><option value="Carral">Carral</option><option value="Cartelle">Cartelle</option><option value="Castrelo de Miño">Castrelo de Miño</option><option value="Castrelo do Val">Castrelo do Val</option><option value="Castro Caldelas">Castro Caldelas</option><option value="Castro de Rei">Castro de Rei</option><option value="Castroverde">Castroverde</option><option value="Catoira">Catoira</option><option value="Cedeira">Cedeira</option><option value="Cee">Cee</option><option value="Celanova">Celanova</option><option value="Cenlle">Cenlle</option><option value="Cerceda">Cerceda</option><option value="Cerdedo-Cotobade">Cerdedo-Cotobade</option><option value="Cerdido">Cerdido</option><option value="Cervantes">Cervantes</option><option value="Cervo">Cervo</option><option value="Chandrexa de Queixa">Chandrexa de Queixa</option><option value="Chantada">Chantada</option><option value="Coirós">Coirós</option><option value="Coles">Coles</option><option value="Corcubión">Corcubión</option><option value="Coristanco">Coristanco</option><option value="Cortegada">Cortegada</option><option value="Cospeito">Cospeito</option><option value="Covelo">Covelo</option><option value="Crecente">Crecente</option><option value="Cualedro">Cualedro</option><option value="Culleredo">Culleredo</option><option value="Curtis">Curtis</option><option value="Dodro">Dodro</option><option value="Dozón">Dozón</option><option value="Dumbría">Dumbría</option><option value="Entrimo">Entrimo</option><option value="Esgos">Esgos</option><option value="Fene">Fene</option><option value="Ferrol">Ferrol</option><option value="Fisterra">Fisterra</option><option value="Folgoso do Courel">Folgoso do Courel</option><option value="Forcarei">Forcarei</option><option value="Fornelos de Montes">Fornelos de Montes</option><option value="Foz">Foz</option><option value="Frades">Frades</option><option value="Friol">Friol</option><option value="Gomesende">Gomesende</option><option value="Gondomar">Gondomar</option><option value="Guitiriz">Guitiriz</option><option value="Guntín">Guntín</option><option value="Irixoa">Irixoa</option><option value="Lalín">Lalín</option><option value="Lama">Lama</option><option value="Láncara">Láncara</option><option value="Larouco">Larouco</option><option value="Laxe">Laxe</option><option value="Laza">Laza</option><option value="Leiro">Leiro</option><option value="Lobeira">Lobeira</option><option value="Lobios">Lobios</option><option value="Lourenzá">Lourenzá</option><option value="Lousame">Lousame</option><option value="Lugo">Lugo</option><option value="Maceda">Maceda</option><option value="Malpica de Bergantiños">Malpica de Bergantiños</option><option value="Manzaneda">Manzaneda</option><option value="Mañón">Mañón</option><option value="Marín">Marín</option><option value="Maside">Maside</option><option value="Mazaricos">Mazaricos</option><option value="Meaño">Meaño</option><option value="Meira">Meira</option><option value="Meis">Meis</option><option value="Melide">Melide</option><option value="Melón">Melón</option><option value="Mesía">Mesía</option><option value="Miño">Miño</option><option value="Moaña">Moaña</option><option value="Moeche">Moeche</option><option value="Mondariz">Mondariz</option><option value="Mondariz-Balneario">Mondariz-Balneario</option><option value="Mondoñedo">Mondoñedo</option><option value="Monfero">Monfero</option><option value="Monforte de Lemos">Monforte de Lemos</option><option value="Montederramo">Montederramo</option><option value="Monterrei">Monterrei</option><option value="Monterroso">Monterroso</option><option value="Moraña">Moraña</option><option value="Mos">Mos</option><option value="Mugardos">Mugardos</option><option value="Muras">Muras</option><option value="Muros">Muros</option><option value="Muxía">Muxía</option><option value="Narón">Narón</option><option value="Navia de Suarna">Navia de Suarna</option><option value="Neda">Neda</option><option value="Negreira">Negreira</option><option value="Negueira de Muñiz">Negueira de Muñiz</option><option value="Nigrán">Nigrán</option><option value="Nogueira de Ramuín">Nogueira de Ramuín</option><option value="Noia">Noia</option><option value="O Barco de Valdeorras">O Barco de Valdeorras</option><option value="O Bolo">O Bolo</option><option value="O Carballiño">O Carballiño</option><option value="O Corgo">O Corgo</option><option value="O Incio">O Incio</option><option value="O Irixo">O Irixo</option><option value="O Páramo">O Páramo</option><option value="O Pereiro de Aguiar">O Pereiro de Aguiar</option><option value="O Pino">O Pino</option><option value="O Porriño">O Porriño</option><option value="O Rosal">O Rosal</option><option value="O Saviñao">O Saviñao</option><option value="O Valadouro">O Valadouro</option><option value="O Vicedo">O Vicedo</option><option value="Oia">Oia</option><option value="Oímbra">Oímbra</option><option value="Oleiros">Oleiros</option><option value="Ordes">Ordes</option><option value="Oroso">Oroso</option><option value="Ortigueira">Ortigueira</option><option value="Ourense">Ourense</option><option value="Ourol">Ourol</option><option value="Outeiro de Rei">Outeiro de Rei</option><option value="Outes">Outes</option><option value="Oza-Cesuras">Oza-Cesuras</option><option value="Paderne">Paderne</option><option value="Paderne de Allariz">Paderne de Allariz</option><option value="Padrenda">Padrenda</option><option value="Padrón">Padrón</option><option value="Palas de Rei">Palas de Rei</option><option value="Pantón">Pantón</option><option value="Parada de Sil">Parada de Sil</option><option value="Paradela">Paradela</option><option value="Pazos de Borbén">Pazos de Borbén</option><option value="Pedrafita do Cebreiro">Pedrafita do Cebreiro</option><option value="Petín">Petín</option><option value="Piñor">Piñor</option><option value="Poio">Poio</option><option value="Pol">Pol</option><option value="Ponte Caldelas">Ponte Caldelas</option><option value="Ponteareas">Ponteareas</option><option value="Ponteceso">Ponteceso</option><option value="Pontecesures">Pontecesures</option><option value="Pontedeume">Pontedeume</option><option value="Pontedeva">Pontedeva</option><option value="Pontevedra">Pontevedra</option><option value="Porqueira">Porqueira</option><option value="Portas">Portas</option><option value="Porto do Son">Porto do Son</option><option value="Portomarín">Portomarín</option><option value="Punxín">Punxín</option><option value="Quintela de Leirado">Quintela de Leirado</option><option value="Quiroga">Quiroga</option><option value="Rairiz de Veiga">Rairiz de Veiga</option><option value="Ramirás">Ramirás</option><option value="Redondela">Redondela</option><option value="Rianxo">Rianxo</option><option value="Ribadavia">Ribadavia</option><option value="Ribadeo">Ribadeo</option><option value="Ribadumia">Ribadumia</option><option value="Ribas de Sil">Ribas de Sil</option><option value="Ribeira">Ribeira</option><option value="Ribeira de Piquín">Ribeira de Piquín</option><option value="Riós">Riós</option><option value="Riotorto">Riotorto</option><option value="Rodeiro">Rodeiro</option><option value="Rois">Rois</option><option value="Rubiá">Rubiá</option><option value="Sada">Sada</option><option value="Salceda de Caselas">Salceda de Caselas</option><option value="Salvaterra de Miño">Salvaterra de Miño</option><option value="Samos">Samos</option><option value="San Amaro">San Amaro</option><option value="San Cristovo de Cea">San Cristovo de Cea</option><option value="San Sadurniño">San Sadurniño</option><option value="San Xoán de Río">San Xoán de Río</option><option value="Sandiás">Sandiás</option><option value="Santa Comba">Santa Comba</option><option value="Santiago de Compostela">Santiago de Compostela</option><option value="Santiso">Santiso</option><option value="Sanxenxo">Sanxenxo</option><option value="Sarreaus">Sarreaus</option><option value="Sarria">Sarria</option><option value="Silleda">Silleda</option><option value="Sober">Sober</option><option value="Sobrado">Sobrado</option><option value="Soutomaior">Soutomaior</option><option value="Taboada">Taboada</option><option value="Taboadela">Taboadela</option><option value="Teo">Teo</option><option value="Toén">Toén</option><option value="Tomiño">Tomiño</option><option value="Toques">Toques</option><option value="Tordoia">Tordoia</option><option value="Touro">Touro</option><option value="Trabada">Trabada</option><option value="Trasmiras">Trasmiras</option><option value="Trazo">Trazo</option><option value="Triacastela">Triacastela</option><option value="Tui">Tui</option><option value="Val do Dubra">Val do Dubra</option><option value="Valdoviño">Valdoviño</option><option value="Valga">Valga</option><option value="Vedra">Vedra</option><option value="Verea">Verea</option><option value="Verín">Verín</option><option value="Viana do Bolo">Viana do Bolo</option><option value="Vigo">Vigo</option><option value="Vila de Cruces">Vila de Cruces</option><option value="Vilaboa">Vilaboa</option><option value="Vilagarcía de Arousa">Vilagarcía de Arousa</option><option value="Vilalba">Vilalba</option><option value="Vilamarín">Vilamarín</option><option value="Vilamartín de Valdeorras">Vilamartín de Valdeorras</option><option value="Vilanova de Arousa">Vilanova de Arousa</option><option value="Vilar de Barrio">Vilar de Barrio</option><option value="Vilar de Santos">Vilar de Santos</option><option value="Vilardevós">Vilardevós</option><option value="Vilariño de Conso">Vilariño de Conso</option><option value="Vilarmaior">Vilarmaior</option><option value="Vilasantar">Vilasantar</option><option value="Vimianzo">Vimianzo</option><option value="Viveiro">Viveiro</option><option value="Xermade">Xermade</option><option value="Xinzo de Limia">Xinzo de Limia</option><option value="Xove">Xove</option><option value="Xunqueira de Ambía">Xunqueira de Ambía</option><option value="Xunqueira de Espadanedo">Xunqueira de Espadanedo</option><option value="Zas">Zas</option>
           </select>
         </div>
 
@@ -802,11 +947,10 @@
         </div>
 
         <div class="cat-selection-title" id="catSelectionTitle">Escolle unha sección para comezar:</div>
-        
+
         <button type="button" class="btn-back-link" id="btnBackToMainCats" style="display: none;" onclick="renderMainCategories()">&larr; Volver ás seccións principais</button>
 
-        <div class="cat-buttons-grid" id="catButtonsGrid">
-        </div>
+        <div class="cat-buttons-grid" id="catButtonsGrid"></div>
       </div>
 
       <div id="surveyStep2" style="display: none;">
@@ -814,7 +958,7 @@
 
         <div class="survey-card">
           <div class="survey-progress-badge" id="surveyProgressBadge">Termo 1 de 3</div>
-          
+
           <div class="survey-img-container">
             <img id="surveyImage" src="" alt="Imaxe do termo a responder" onerror="this.alt='Imaxe non atopada no repositorio'">
           </div>
@@ -849,20 +993,21 @@
       <div id="assistantButtons" class="assistant-buttons">
         <button id="btnYes" class="assistant-btn">Si</button>
         <button id="btnNo" class="assistant-btn">Non</button>
+        <button id="btnGoSurvey" class="assistant-btn" style="display: none;" onclick="irAEnquisaDesdeAsistente()">Ir á enquisa :)</button>
       </div>
     </div>
     <img id="assistantAvatar" src="pandeireta_normal.png" alt="Mascota Proxecto Trasnoca" class="assistant-avatar">
   </div>
 
   <div id="map-container">
-    
+
     <!-- BUSCADOR REDESEÑADO CON 3 APARTADOS -->
     <div class="filter-panel">
       <h3>
         <svg class="search-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         Buscador
       </h3>
-      
+
       <!-- Pestanas superiores de selección -->
       <div class="search-tabs">
         <button id="tabBtnTermo" class="search-tab-btn active" onclick="switchSearchTab('termo')">Termos</button>
@@ -947,8 +1092,16 @@
     // =========================================================================
     // PEGA AQUÍ AS TÚAS LIGAZÓNS DO BACKEND E DO MAPA CSV
     // =========================================================================
-    const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzp-UtguGkKl3lVXfNKEeAwGOAWM6cZJtLfCQZvW7OZ8323Jixk3gEwOvWd8bMN4yK4/exec'; 
-    const URL_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM7J-V4z8IRqX5Fr6qdodnNq_PWXJjVspePhH3xIb0wqz8CjBZETB-6JRLPcaMk1xMq-7X1DGgxt3O/pub?gid=0&single=true&output=csv';                 
+    const URL_APPS_SCRIPT = 'PEGAR AQUÍ URL DA APP SCRIPT';
+    const URL_CSV = 'PEGAR AQUÍ URL DA CSV';
+    const URL_PROXECTO = 'PEGAR AQUÍ URL DA WEB'; // Opcional: se o deixas así, úsase automaticamente a URL publicada
+
+    // Datos da licenza e da cita (podes cambialos aquí en calquera momento)
+    const CITATION_AUTOR = 'Proxecto Trasnoca';
+    const CITATION_TITULO = 'Mapa e base de datos colaborativa de léxico galego';
+    const CITATION_INSTAGRAM = '@trasnoca';
+    const LICENSE_CODE = 'CC BY-NC-SA 4.0';
+    const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
     // =========================================================================
 
     // 1. IMAXES DA MASCOTA E PRECARGA EN MEMORIA
@@ -979,6 +1132,7 @@
     const assistantButtons = document.getElementById('assistantButtons');
     const btnYes = document.getElementById('btnYes');
     const btnNo = document.getElementById('btnNo');
+    const btnGoSurvey = document.getElementById('btnGoSurvey');
     const assistantClose = document.getElementById('assistantClose');
     const assistantAvatar = document.getElementById('assistantAvatar');
 
@@ -987,7 +1141,7 @@
     let talkTimeout = null;
     let mascotToggle = false;
     let isWelcomeActive = true;
-    let currentSearchTab = 'termo'; 
+    let currentSearchTab = 'termo';
     let lastSearchedTerm = '';
     let currentAction = null;
     let currentCategoryName = "";
@@ -996,6 +1150,95 @@
     let sessionInformanteId = null;
     let variantColorMap = {};
     let allData = [];
+
+    // LICENZA E CITA DINÁMICA
+    function getProjectUrl() {
+      if (URL_PROXECTO && !URL_PROXECTO.includes('PEGAR AQUÍ')) {
+        return URL_PROXECTO;
+      }
+      if (window.location.protocol.startsWith('http')) {
+        return window.location.origin + window.location.pathname;
+      }
+      return 'https://instagram.com/trasnoca';
+    }
+
+    function getCitationText() {
+      const ano = new Date().getFullYear();
+      const url = getProjectUrl();
+      return `${CITATION_AUTOR}. (${ano}). ${CITATION_TITULO} [Base de datos e mapa interactivo]. Instagram: ${CITATION_INSTAGRAM}. Dispoñible en: ${url}. Licenza ${LICENSE_CODE}.`;
+    }
+
+    function renderLicenseAndCitation() {
+      const badgeEl = document.getElementById('licenseBadge');
+      const surveyLinkEl = document.getElementById('surveyLicenseLink');
+      const citationEl = document.getElementById('citationText');
+
+      if (badgeEl) {
+        badgeEl.href = LICENSE_URL;
+        badgeEl.textContent = `Licenza ${LICENSE_CODE} ↗`;
+      }
+      if (surveyLinkEl) {
+        surveyLinkEl.href = LICENSE_URL;
+        surveyLinkEl.textContent = LICENSE_CODE;
+      }
+      if (citationEl) {
+        citationEl.textContent = getCitationText();
+      }
+    }
+
+    function fallbackCopyText(text, onDone) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        if (onDone) onDone();
+      } catch (err) {
+        alert('Non se puido copiar automaticamente. Selecciona o texto da cita e cópiao a man.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function copyCitation() {
+      const text = getCitationText();
+      const btn = document.getElementById('copyCitationBtn');
+      const markCopied = () => {
+        if (!btn) return;
+        const original = btn.dataset.originalLabel || btn.textContent;
+        btn.dataset.originalLabel = original;
+        btn.textContent = 'Cita copiada!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopyText(text, markCopied));
+      } else {
+        fallbackCopyText(text, markCopied);
+      }
+    }
+
+    function openLicenseInfo(event) {
+      if (event) event.preventDefault();
+      if (sidebar && !sidebar.classList.contains('open')) {
+        toggleMenu();
+      }
+      if (sidebarSurveyView) sidebarSurveyView.style.display = 'none';
+      if (sidebarMainView) sidebarMainView.style.display = 'block';
+      const licenseSection = document.getElementById('licenseSection');
+      if (licenseSection) {
+        setTimeout(() => {
+          licenseSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 180);
+      }
+    }
 
     // 4. ANIMACIÓN E ASISTENTE
     function animarFala(text, autoHideMs = 0) {
@@ -1021,7 +1264,7 @@
           assistantAvatar.src = IMG_FALA_PECHADA;
           isMouthOpen = false;
           ciclosRealizados++;
-          
+
           if (ciclosRealizados >= numCiclos) {
             clearInterval(talkInterval);
             talkInterval = null;
@@ -1054,7 +1297,20 @@
       if (!assistantText || !assistantBubble || !assistantButtons) return;
       assistantText.innerHTML = text;
       assistantBubble.style.display = 'block';
-      assistantButtons.style.display = showBtns ? 'flex' : 'none';
+
+      if (showBtns === 'survey') {
+        assistantButtons.style.display = 'flex';
+        if (btnYes) btnYes.style.display = 'none';
+        if (btnNo) btnNo.style.display = 'none';
+        if (btnGoSurvey) btnGoSurvey.style.display = 'inline-block';
+      } else if (showBtns) {
+        assistantButtons.style.display = 'flex';
+        if (btnYes) btnYes.style.display = 'inline-block';
+        if (btnNo) btnNo.style.display = 'inline-block';
+        if (btnGoSurvey) btnGoSurvey.style.display = 'none';
+      } else {
+        assistantButtons.style.display = 'none';
+      }
 
       if (assistantClose) {
         assistantClose.style.display = allowClose ? 'block' : 'none';
@@ -1110,11 +1366,11 @@
             toggleMenu();
           }
           closeSurveyView();
-          
+
           const msgInput = document.getElementById('contactMessage');
           if (msgInput) {
-            msgInput.value = lastSearchedTerm 
-              ? `Suxestión de termo/variante: ${lastSearchedTerm}` 
+            msgInput.value = lastSearchedTerm
+              ? `Suxestión de termo/variante: ${lastSearchedTerm}`
               : "Suxestión de termo:";
             msgInput.focus();
             msgInput.scrollIntoView({ behavior: 'smooth' });
@@ -1125,25 +1381,17 @@
         }
 
         // SE NON HAI BUSCA SEN RESULTADOS, ALTERNA EN MODO NORMAL
-        if (btnYes) btnYes.style.display = 'inline-block';
-        if (btnNo) btnNo.style.display = 'inline-block';
-
         mascotToggle = !mascotToggle;
 
         if (mascotToggle) {
           speakAssistant("Lembra que podes explorar a nosa lingua de 3 xeitos: buscando por <strong>termo</strong>, por <strong>área lingüística</strong> ou por <strong>lugar</strong> no buscador da esquerda!", false, 9000, true);
         } else {
-          assistantText.innerHTML = "Aínda non participaches? Axúdanos a completar o mapa dicíndonos como lle chamas ás cousas na túa zona!";
-          assistantButtons.innerHTML = `<button class="assistant-btn" onclick="irAEnquisaDesdeAsistente()">Ir á enquisa :)</button>`;
-          assistantButtons.style.display = 'flex';
-          if (assistantClose) assistantClose.style.display = 'block';
-          assistantBubble.style.display = 'block';
-          animarFala(assistantText.innerHTML, 9000);
+          speakAssistant("Aínda non participaches? Axúdanos a completar o mapa dicíndonos como lle chamas ás cousas na túa zona!", 'survey', 9000, true);
         }
       });
     }
 
-    // 5. MENÚ LATERAL E ENQUISA
+    // 5. MENÚ LATERAL, FORMULARIO DE CONTACTO E ENQUISA
     function toggleMenu() {
       if (!sidebar || !overlay) return;
       sidebar.classList.toggle('open');
@@ -1157,6 +1405,55 @@
     if (openMenuBtn) openMenuBtn.addEventListener('click', toggleMenu);
     if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
     if (overlay) overlay.addEventListener('click', toggleMenu);
+
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatus');
+    const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (contactStatus) {
+          contactStatus.style.display = 'none';
+          contactStatus.className = 'contact-status';
+          contactStatus.textContent = '';
+        }
+        if (contactSubmitBtn) {
+          contactSubmitBtn.disabled = true;
+          contactSubmitBtn.textContent = 'Enviando...';
+        }
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (response.ok) {
+            contactForm.reset();
+            if (contactStatus) {
+              contactStatus.textContent = 'Grazas pola túa mensaxe! Enviouse con éxito.';
+              contactStatus.className = 'contact-status success';
+              contactStatus.style.display = 'block';
+            }
+          } else {
+            throw new Error('Erro na resposta do servidor');
+          }
+        } catch (err) {
+          if (contactStatus) {
+            contactStatus.textContent = 'Non se puido enviar a mensaxe. Téntao de novo ou escríbenos por Instagram.';
+            contactStatus.className = 'contact-status error';
+            contactStatus.style.display = 'block';
+          }
+        } finally {
+          if (contactSubmitBtn) {
+            contactSubmitBtn.disabled = false;
+            contactSubmitBtn.textContent = 'Enviar achega';
+          }
+        }
+      });
+    }
 
     function switchSearchTab(tabName) {
       currentSearchTab = tabName;
@@ -1218,7 +1515,7 @@
       const concelloSelect = document.getElementById('surveyConcello');
       const localidadeSelect = document.getElementById('surveyLocalidadeSelect');
       const inputManual = document.getElementById('surveyLocalidadeManual');
-      
+
       const cVal = concelloSelect ? concelloSelect.value : '';
       if (!localidadeSelect) return;
 
@@ -1246,7 +1543,7 @@
     function manexarCambioLocalidade() {
       const localidadeSelect = document.getElementById('surveyLocalidadeSelect');
       const inputManual = document.getElementById('surveyLocalidadeManual');
-      
+
       if (localidadeSelect && inputManual) {
         if (localidadeSelect.value === 'OTRO') {
           inputManual.style.display = 'block';
@@ -1261,7 +1558,7 @@
     function getLocalidade() {
       const selectEl = document.getElementById('surveyLocalidadeSelect');
       const manualEl = document.getElementById('surveyLocalidadeManual');
-      
+
       if (manualEl && manualEl.style.display !== 'none' && manualEl.value.trim() !== '') {
         return manualEl.value.trim();
       }
@@ -1459,12 +1756,12 @@
       if (badge) {
         badge.textContent = `${currentCategoryName} • Termo ${currentItemIndex + 1} de ${currentItemList.length}`;
       }
-      
+
       const img = document.getElementById('surveyImage');
       if (img && item) {
         img.src = item.file || '';
       }
-      
+
       const input = document.getElementById('surveyAnswerInput');
       if (input) {
         input.value = '';
@@ -1496,7 +1793,7 @@
         variante_ob: varianteText
       };
 
-      if (URL_APPS_SCRIPT && !URL_APPS_SCRIPT.includes('PEGA_AQUI')) {
+      if (URL_APPS_SCRIPT && !URL_APPS_SCRIPT.includes('PEGAR AQUÍ')) {
         fetch(URL_APPS_SCRIPT, {
           method: 'POST',
           mode: 'no-cors',
@@ -1543,6 +1840,9 @@
     });
 
     const map = L.map('map', { center: [42.8782, -7.8644], zoom: 8, layers: [hotLayer] });
+    map.attributionControl.setPrefix(
+      `<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a> | <a href="#licenseSection" class="map-license-link" onclick="openLicenseInfo(event)">&copy; ${CITATION_AUTOR} · ${LICENSE_CODE}</a>`
+    );
     L.control.layers({ "Pastel cálido": hotLayer, "Estilo NatGeo": esriNatGeo }).addTo(map);
 
     const markersGroup = L.layerGroup().addTo(map);
@@ -1579,7 +1879,7 @@
 
         if (isFilterActive) {
           filtered = allData.filter(row => {
-            const matchesSearch = !searchText || 
+            const matchesSearch = !searchText ||
               Object.values(row).some(val => String(val).toLowerCase().includes(searchText));
             const matchesVar = !selectedVariable || row['Variable'] === selectedVariable;
             const matchesVariant = !selectedVariant || row['Variante ob'] === selectedVariant;
@@ -1618,7 +1918,7 @@
 
         if (isFilterActive) {
           filtered = allData.filter(row => {
-            const matchesLugarText = !lugarText || 
+            const matchesLugarText = !lugarText ||
               (row['Localidade'] && String(row['Localidade']).toLowerCase().includes(lugarText)) ||
               (row['Parroquia'] && String(row['Parroquia']).toLowerCase().includes(lugarText));
             const matchesConcello = !selectedConcello || row['Concello'] === selectedConcello;
@@ -1642,7 +1942,7 @@
           const vVar = document.getElementById('variableFilter') ? document.getElementById('variableFilter').value : '';
           const vVarOb = document.getElementById('variantFilter') ? document.getElementById('variantFilter').value : '';
           lastSearchedTerm = sText || vVarOb || vVar || '';
-          
+
           speakAssistant(`Vaia! Non atopamos termos para esta busca. Preme en min para enviarnos a túa suxestión no formulario!`, false, 0, true);
         } else if (currentSearchTab === 'dialecto') {
           showToast('Non se atoparon termos para esta área lingüística');
@@ -1669,8 +1969,8 @@
           const subarea = row['Subárea'] || '';
 
           const partesDialectais = [bloque, area, subarea].filter(Boolean).join(' › ');
-          const dialectoHTML = partesDialectais 
-            ? `<div class="popup-detail"><strong>Área dialectal:</strong> ${partesDialectais}</div>` 
+          const dialectoHTML = partesDialectais
+            ? `<div class="popup-detail"><strong>Área dialectal:</strong> ${partesDialectais}</div>`
             : '';
 
           const popupContent = `
@@ -1692,9 +1992,9 @@
           }).bindPopup(popupContent);
 
           circleMarker.on('click', () => {
-            const isHorreo = variable.toLowerCase().includes('hórreo') || 
-                             variable.toLowerCase().includes('horreo') || 
-                             variante.toLowerCase().includes('hórreo') || 
+            const isHorreo = variable.toLowerCase().includes('hórreo') ||
+                             variable.toLowerCase().includes('horreo') ||
+                             variante.toLowerCase().includes('hórreo') ||
                              variante.toLowerCase().includes('horreo');
 
             if (isHorreo) {
@@ -1714,7 +2014,7 @@
       if (!legendDiv) return;
 
       const variants = Object.keys(variantColorMap);
-      
+
       if (variants.length === 0) {
         legendDiv.style.display = 'none';
         return;
@@ -1745,7 +2045,8 @@
         relevantData = allData.filter(r => r['Variable'] === selectedVariable);
       }
 
-      const variants = [...new Set(relevantData.map(r => r['Variante ob']).filter(Boolean))].sort();
+      const variants = [...new Set(relevantData.map(r => r['Variante ob']).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'gl'));
       variants.forEach(v => variantSelect.add(new Option(v, v)));
     }
 
@@ -1766,49 +2067,55 @@
         listaLocalidades = [...new Set([...todasMapeadas, ...todasCSV])];
       }
 
-      listaLocalidades.sort().forEach(l => locSelect.add(new Option(l, l)));
+      listaLocalidades
+        .slice()
+        .sort((a, b) => a.localeCompare(b, 'gl'))
+        .forEach(l => locSelect.add(new Option(l, l)));
     }
 
     function populateFilters() {
-      const variables = [...new Set(allData.map(r => r['Variable']).filter(Boolean))].sort();
+      const variables = [...new Set(allData.map(r => r['Variable']).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'gl'));
       const varSelect = document.getElementById('variableFilter');
       if (varSelect) {
         variables.forEach(v => varSelect.add(new Option(v, v)));
       }
 
+      // Mantense a orde xeográfica e dialectal orixinal (I, II, III)
       const bloquesCompletos = ["Bloque Occidental", "Bloque Central", "Bloque Oriental"];
       const areasCompletas = [
-        "Área de Bergantiños (IA)", "Área Fisterrá (IB)", "Área de Pontevedra (IC)", 
-        "Área da Baixa Limia (IN)", "Área Mindoniense (IID)", "Área Lucu-auriensis (IIE)", 
-        "Área Central de Transición (IIF)", "Área Oriental de Transición (IIG)", 
-        "Área Asturiana (IIIH)", "Área dos Ancares (III I)", "Área de Zamora (IIIJ)", 
+        "Área de Bergantiños (IA)", "Área Fisterrá (IB)", "Área de Pontevedra (IC)",
+        "Área da Baixa Limia (IN)", "Área Mindoniense (IID)", "Área Lucu-auriensis (IIE)",
+        "Área Central de Transición (IIF)", "Área Oriental de Transición (IIG)",
+        "Área Asturiana (IIIH)", "Área dos Ancares (III I)", "Área de Zamora (IIIJ)",
         "Área Central Oriental (IIIM)"
       ];
       const subareasCompletas = [
-        "Bergantiñá", "Subárea do Xallas (IB-1)", "Subárea do Tambre (IB-2)", 
-        "Subárea de Bembibre (IB-3)", "Subárea de Santiago (IB-4)", "Fisterra-Soneira", 
-        "Subárea Ulla e Umia (IC-1)", "Subárea Verdugo e Miño (IC-2)", "Baixa Limia", 
-        "Mindoniense Occidental (IID-1)", "Mindoniense Oriental (IID-2)", "Lucense-Ourensá", 
-        "Transición Central", "Oímbra e Vilardevós (IIG-1)", "Eo-Navia (IIIH-1)", 
+        "Bergantiñá", "Subárea do Xallas (IB-1)", "Subárea do Tambre (IB-2)",
+        "Subárea de Bembibre (IB-3)", "Subárea de Santiago (IB-4)", "Fisterra-Soneira",
+        "Subárea Ulla e Umia (IC-1)", "Subárea Verdugo e Miño (IC-2)", "Baixa Limia",
+        "Mindoniense Occidental (IID-1)", "Mindoniense Oriental (IID-2)", "Lucense-Ourensá",
+        "Transición Central", "Oímbra e Vilardevós (IIG-1)", "Eo-Navia (IIIH-1)",
         "Ancares", "Lubián e A Mezquita (IIIJ-2)", "Fonsagrada, Courel e Valdeorras (IIIM-1)", "Central"
       ];
 
       const bloqueSelect = document.getElementById('bloqueFilter');
-      if (bloqueSelect) bloquesCompletos.sort().forEach(b => bloqueSelect.add(new Option(b, b)));
+      if (bloqueSelect) bloquesCompletos.forEach(b => bloqueSelect.add(new Option(b, b)));
 
       const areaSelect = document.getElementById('areaFilter');
-      if (areaSelect) areasCompletas.sort().forEach(a => areaSelect.add(new Option(a, a)));
+      if (areaSelect) areasCompletas.forEach(a => areaSelect.add(new Option(a, a)));
 
       const subareaSelect = document.getElementById('subareaFilter');
-      if (subareaSelect) subareasCompletas.sort().forEach(s => subareaSelect.add(new Option(s, s)));
+      if (subareaSelect) subareasCompletas.forEach(s => subareaSelect.add(new Option(s, s)));
 
       const concelloSurvey = document.getElementById('surveyConcello');
       const concelloSelect = document.getElementById('concelloFilter');
       if (concelloSurvey && concelloSelect) {
         const concellosCompletos = Array.from(concelloSurvey.options)
           .map(opt => opt.value)
-          .filter(Boolean);
-        concellosCompletos.sort().forEach(c => concelloSelect.add(new Option(c, c)));
+          .filter(Boolean)
+          .sort((a, b) => a.localeCompare(b, 'gl'));
+        concellosCompletos.forEach(c => concelloSelect.add(new Option(c, c)));
       }
 
       updateVariantDropdown();
@@ -1849,13 +2156,15 @@
     }
     if (localidadeFilter) localidadeFilter.addEventListener('change', renderMap);
 
-    // BENVIDA INICIAL OBRIGATORIA
+    // INICIALIZACIÓN DA LICENZA, CITA E BENVIDA
+    renderLicenseAndCitation();
+
     window.addEventListener('load', () => {
       isWelcomeActive = true;
       speakAssistant("Douche a benvida a Trasnoca! É a túa primeira vez na páxina?", true, 0, false);
     });
 
-    if (URL_CSV && URL_CSV !== 'PEGA_AQUI_A_TUA_LIGAZON_CSV') {
+    if (URL_CSV && !URL_CSV.includes('PEGAR AQUÍ')) {
       const urlActualizada = URL_CSV + (URL_CSV.includes('?') ? '&' : '?') + 't=' + Date.now();
 
       Papa.parse(urlActualizada, {
@@ -1873,3 +2182,4 @@
 
 </body>
 </html>
+
