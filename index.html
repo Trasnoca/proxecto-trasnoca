@@ -223,19 +223,35 @@
       display: block;
       margin-top: 8px;
       font-size: 0.76rem;
-      line-height: 1.4;
+      line-height: 1.5;
       color: #54372d;
+    }
+
+    .cc-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    .cc-icons svg {
+      display: block;
+      flex-shrink: 0;
     }
 
     .inline-license-link {
       color: var(--trasnoca-maroon);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: -2px;
+      transition: opacity 0.2s, transform 0.1s;
     }
 
     .inline-license-link:hover {
-      color: #500e17;
+      opacity: 0.8;
+      transform: translateY(-0.5px);
     }
 
     .survey-form-group {
@@ -437,17 +453,19 @@
     .license-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
       background: var(--trasnoca-maroon);
       color: #ffffff;
       border: 1.5px solid var(--trasnoca-gold);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
       text-decoration: none;
       margin: 10px 0 6px 0;
       transition: background 0.2s, transform 0.1s;
+    }
+
+    .license-badge .cc-icons {
+      gap: 5px;
     }
 
     .license-badge:hover {
@@ -628,6 +646,24 @@
     .leaflet-control-attribution .map-license-link {
       color: var(--trasnoca-maroon) !important;
       font-weight: 700;
+    }
+
+    .leaflet-control-attribution .map-cc-link {
+      color: var(--trasnoca-maroon) !important;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: -2px;
+      text-decoration: none !important;
+      margin-left: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .leaflet-control-attribution .map-cc-link .cc-icons {
+      gap: 2px;
+    }
+
+    .leaflet-control-attribution .map-cc-link:hover {
+      opacity: 0.75;
     }
 
     .legend {
@@ -868,11 +904,9 @@
       <div class="sidebar-section" id="licenseSection">
         <h3>Licenza e como citar</h3>
         <p>
-          Os datos lingüísticos e o mapa deste atlas están dispoñibles baixo unha licenza Creative Commons que permite compartilos e adaptalos para fins <strong>non comerciais</strong>, sempre citando a autoría e mantendo a mesma licenza nas obras derivadas.
+          Os datos lingüísticos e o mapa deste atlas están dispoñibles baixo unha licenza Creative Commons que permite compartilos e adaptalos para fins <strong>non comerciais</strong>, sempre citando a autoría e mantendo a mesma licenza nas obras derivadas. Preme nas iconas para ver os termos oficiais:
         </p>
-        <a id="licenseBadge" class="license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
-          Licenza CC BY-NC-SA 4.0 ↗
-        </a>
+        <a id="licenseBadge" class="license-badge" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Licenza Creative Commons CC BY-NC-SA 4.0"></a>
 
         <span class="citation-label">Cita suxerida:</span>
         <div id="citationText" class="citation-box"></div>
@@ -896,7 +930,7 @@
       <div class="survey-intro-box">
         Queres facer a túa aportación ao mapa? As respostas son <strong>100% anónimas</strong>. Só che pedimos uns datos para a posterior análise dos resultados!
         <span class="survey-consent-note">
-          Ao enviar as túas respostas, aceptas que o dato lingüístico se incorpore de forma anónima ao atlas baixo a licenza <a id="surveyLicenseLink" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="inline-license-link">CC BY-NC-SA 4.0</a>.
+          Ao enviar as túas respostas, aceptas que o dato lingüístico se incorpore de forma anónima ao atlas baixo a licenza <a id="surveyLicenseLink" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="inline-license-link" aria-label="Licenza Creative Commons CC BY-NC-SA 4.0"></a>.
         </span>
       </div>
 
@@ -1092,8 +1126,8 @@
     // =========================================================================
     // PEGA AQUÍ AS TÚAS LIGAZÓNS DO BACKEND E DO MAPA CSV
     // =========================================================================
-    const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzp-UtguGkKl3lVXfNKEeAwGOAWM6cZJtLfCQZvW7OZ8323Jixk3gEwOvWd8bMN4yK4/exec';
-    const URL_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM7J-V4z8IRqX5Fr6qdodnNq_PWXJjVspePhH3xIb0wqz8CjBZETB-6JRLPcaMk1xMq-7X1DGgxt3O/pub?gid=0&single=true&output=csv';
+    const URL_APPS_SCRIPT = 'PEGAR AQUÍ URL DA APP SCRIPT';
+    const URL_CSV = 'PEGAR AQUÍ URL DA CSV';
     const URL_PROXECTO = 'PEGAR AQUÍ URL DA WEB'; // Opcional: se o deixas así, úsase automaticamente a URL publicada
 
     // Datos da licenza e da cita (podes cambialos aquí en calquera momento)
@@ -1151,7 +1185,16 @@
     let variantColorMap = {};
     let allData = [];
 
-    // LICENZA E CITA DINÁMICA
+    // LICENZA (ICONAS VECTORIAIS OFICIAIS) E CITA DINÁMICA
+    function buildCCIconsHTML(sizePx = 18) {
+      const s = sizePx;
+      const cc = `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="5.5"/><path d="M28.4 26.8A6.8 6.8 0 1 0 28.4 37.2" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="butt"/><path d="M47.4 26.8A6.8 6.8 0 1 0 47.4 37.2" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="butt"/></svg>`;
+      const by = `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="32" cy="19.5" r="5" fill="currentColor"/><path d="M23.5 29c0-1.6 1.3-2.8 2.8-2.8h11.4c1.5 0 2.8 1.2 2.8 2.8v11.5h-3.6V51H27.1V40.5h-3.6V29z" fill="currentColor"/></svg>`;
+      const nc = `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="5.5"/><line x1="32" y1="14.5" x2="32" y2="49.5" stroke="currentColor" stroke-width="3.8"/><path d="M40.5 24c-.5-3.2-3.5-5.3-8.5-5.3-5.2 0-8.4 2.4-8.4 5.9 0 3.7 3 5.2 8.4 6.4 5.8 1.3 8.9 2.9 8.9 6.9 0 3.9-3.5 6.8-8.9 6.8-5.6 0-8.9-2.5-9.5-6.2" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"/><line x1="14" y1="14" x2="50" y2="50" stroke="currentColor" stroke-width="5" stroke-linecap="butt"/></svg>`;
+      const sa = `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="5.5"/><path d="M19.4 39.3A14.5 14.5 0 1 0 19.4 24.8" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="butt"/><polygon points="13.8,21.55 25.0,28.05 15.15,32.16" fill="currentColor"/></svg>`;
+      return `<span class="cc-icons">${cc}${by}${nc}${sa}</span>`;
+    }
+
     function getProjectUrl() {
       if (URL_PROXECTO && !URL_PROXECTO.includes('PEGAR AQUÍ')) {
         return URL_PROXECTO;
@@ -1175,11 +1218,15 @@
 
       if (badgeEl) {
         badgeEl.href = LICENSE_URL;
-        badgeEl.textContent = `Licenza ${LICENSE_CODE} ↗`;
+        badgeEl.title = `Creative Commons ${LICENSE_CODE} — Preme para ver a licenza oficial`;
+        badgeEl.setAttribute('aria-label', `Creative Commons ${LICENSE_CODE} (abre a páxina oficial)`);
+        badgeEl.innerHTML = buildCCIconsHTML(22);
       }
       if (surveyLinkEl) {
         surveyLinkEl.href = LICENSE_URL;
-        surveyLinkEl.textContent = LICENSE_CODE;
+        surveyLinkEl.title = `Creative Commons ${LICENSE_CODE} — Preme para ver a licenza oficial`;
+        surveyLinkEl.setAttribute('aria-label', `Creative Commons ${LICENSE_CODE} (abre a páxina oficial)`);
+        surveyLinkEl.innerHTML = buildCCIconsHTML(14);
       }
       if (citationEl) {
         citationEl.textContent = getCitationText();
@@ -1841,7 +1888,7 @@
 
     const map = L.map('map', { center: [42.8782, -7.8644], zoom: 8, layers: [hotLayer] });
     map.attributionControl.setPrefix(
-      `<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a> | <a href="#licenseSection" class="map-license-link" onclick="openLicenseInfo(event)">&copy; ${CITATION_AUTOR} · ${LICENSE_CODE}</a>`
+      `<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a> | <a href="#licenseSection" class="map-license-link" onclick="openLicenseInfo(event)">&copy; ${CITATION_AUTOR}</a> <a href="${LICENSE_URL}" target="_blank" rel="noopener noreferrer" class="map-cc-link" title="Creative Commons ${LICENSE_CODE} — Preme para ver a licenza oficial" aria-label="Creative Commons ${LICENSE_CODE} (abre a páxina oficial)">${buildCCIconsHTML(13)}</a>`
     );
     L.control.layers({ "Pastel cálido": hotLayer, "Estilo NatGeo": esriNatGeo }).addTo(map);
 
@@ -2182,4 +2229,5 @@
 
 </body>
 </html>
+
 
